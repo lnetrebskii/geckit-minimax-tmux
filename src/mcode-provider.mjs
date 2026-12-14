@@ -1,3 +1,4 @@
+import manifest from '../geckit-plugin.json' with { type: 'json' };
 import { randomUUID } from 'node:crypto';
 import { McodeRpc, program } from './mcode-rpc.mjs';
 import { holdMcode } from './mcode-terminal.mjs';
@@ -58,7 +59,7 @@ export function create(context = {}, dependencies = {}) {
     for (const driver of drivers) driver.report({ items: [], gone: [], signals: [{ kind: 'plan', plan: found.windows }, { kind: 'usage', usage: reported }] });
   };
   const provider = {
-    id: ID, family: ID, name: 'MiniMax Code (tmux)', shortName: 'MCode', icon: 'terminal', browser: 'none',
+    id: ID, family: ID, name: 'MiniMax Code (tmux)', shortName: 'MCode', icon: manifest.provider.icon, iconPath: manifest.provider.iconPath, browser: 'none',
     loginCommand: 'mcode login --region global', resumeCommand: 'mcode --session {id}', planName: 'MiniMax', localOnly: true,
     available: true, subscriptionOnly: false, images: true, remoteControl: false, nativeGoals: true, autoStartingGoals: true,
     idleMs: 3600000, waitForExit: true, instructions: 'own', setInstructions: async (enabled) => { guide.set(enabled); },

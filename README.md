@@ -69,6 +69,10 @@ For the full behavioral audit, including missing integrations and the verificati
 - The tmux download mechanism supports verified release assets, but this repository initially ships an empty binary catalog. Install tmux locally unless a later release adds your platform's binary.
 - GeckIt diagnostic events contain session IDs and outcomes, not prompts, responses or credentials.
 
+## Provider icon
+
+Monochrome MiniMax mark from [bb](https://github.com/get-bb/bb).
+
 ## Development
 
 Use Node 22+ and tmux:

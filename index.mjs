@@ -1,3 +1,24 @@
+// geckit-plugin.json
+var geckit_plugin_default = {
+  apiVersion: 1,
+  entry: "index.mjs",
+  provider: {
+    id: "plugin:minimax-tmux",
+    family: "plugin:minimax-tmux",
+    name: "MiniMax Code (tmux)",
+    shortName: "MCode",
+    icon: "minimax",
+    iconPath: "M2 3h3l3 5 3-5h3v10h-2V6.5l-4 6-4-6V13H2V3Z",
+    browser: "none",
+    loginCommand: "mcode login --region global",
+    resumeCommand: "mcode --session {id}",
+    planName: "MiniMax",
+    localOnly: true,
+    source: "https://github.com/lnetrebskii/geckit-minimax-tmux",
+    instructions: "own"
+  }
+};
+
 // src/mcode-provider.mjs
 import { randomUUID as randomUUID5 } from "node:crypto";
 
@@ -1443,7 +1464,8 @@ function create(context = {}, dependencies = {}) {
     family: ID,
     name: "MiniMax Code (tmux)",
     shortName: "MCode",
-    icon: "terminal",
+    icon: geckit_plugin_default.provider.icon,
+    iconPath: geckit_plugin_default.provider.iconPath,
     browser: "none",
     loginCommand: "mcode login --region global",
     resumeCommand: "mcode --session {id}",
